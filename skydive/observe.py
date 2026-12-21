@@ -55,13 +55,13 @@ def diff(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.abs(a - b).mean())
 
 
-def wait_stable(max_s: float = 2.0, settle: float = 0.6) -> None:
-    """Wait until two consecutive thumbnails 120 ms apart agree (the UI stopped animating)."""
-    time.sleep(0.15)
+def wait_stable(max_s: float = 1.2, settle: float = 0.8) -> None:
+    """Wait until two consecutive thumbnails 80 ms apart agree (the UI stopped animating)."""
+    time.sleep(0.08)
     t_end = time.perf_counter() + max_s
     prev = thumb()
     while time.perf_counter() < t_end:
-        time.sleep(0.12)
+        time.sleep(0.08)
         cur = thumb()
         if diff(cur, prev) < settle:
             return

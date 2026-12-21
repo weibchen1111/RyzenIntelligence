@@ -13,7 +13,7 @@ import win32gui
 from .observe import Observation
 
 pyautogui.FAILSAFE = True   # slam the mouse into the top-left corner to abort immediately
-pyautogui.PAUSE = 0.02
+pyautogui.PAUSE = 0.01
 
 APP_ALIASES = {
     "calc": "calc.exe", "calculator": "calc.exe", "计算器": "calc.exe",
@@ -159,15 +159,23 @@ class Executor:
             pyautogui.scroll(int(a.get("amount", -3)) * 120)
         elif t == "launch":
             target = str(a["target"]).strip()
+            prev_fg = win32gui.GetForegroundWindow()
             os.startfile(APP_ALIASES.get(target.lower(), target))
-            time.sleep(1.2)
+            deadline = time.perf_counter() + 2.0
+            while time.perf_counter() < deadline:
+                self._check()
+                fg = win32gui.GetForegroundWindow()
+                if fg and fg != prev_fg and win32gui.IsWindowVisible(fg):
+                    time.sleep(0.18)
+                    break
+                time.sleep(0.05)
         elif t == "focus":
             idx = int(str(a["window"]).lstrip("wW")) - 1
             focus_window(obs.windows[idx][0])
-            time.sleep(0.2)
+            time.sleep(0.1)
         elif t == "snap":
             pyautogui.hotkey("win", "left" if str(a.get("side", "left")).lower() == "left" else "right")
-            time.sleep(0.4)
+            time.sleep(0.2)
             pyautogui.press("esc")    # dismiss Snap Assist's "pick the other half" overlay
         elif t == "wait":
             time.sleep(min(float(a.get("ms", 500)), 5000) / 1000)

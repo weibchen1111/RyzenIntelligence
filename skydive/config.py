@@ -9,13 +9,13 @@ class Config:
     effort: str = "off"
     max_tokens_off: int = 600
     max_tokens_think: int = 1600
-    # 1280x720 JPEG ~= 1070 prompt tokens with the Strata GPU reader (measured).
-    frame_w: int = 1280
-    frame_h: int = 720
-    jpeg_quality: int = 80
+    # 960x540 JPEG keeps UI legible while cutting visual tokens & ViT time ~40%.
+    frame_w: int = 960
+    frame_h: int = 540
+    jpeg_quality: int = 75
     max_steps: int = 12
-    uia_budget_s: float = 0.35
-    uia_max_elements: int = 60
+    uia_budget_s: float = 0.20
+    uia_max_elements: int = 30
     prewarm: bool = True
     prewarm_min_interval_s: float = 1.0
     dry_run: bool = False

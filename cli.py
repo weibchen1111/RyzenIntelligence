@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--bench", action="store_true")
     ap.add_argument("--effort", default="off", choices=["off", "low", "high"])
     ap.add_argument("--url", default="http://127.0.0.1:8090")
+    ap.add_argument("--delay", type=float, default=0.0, help="seconds to wait before moving mouse")
     a = ap.parse_args()
 
     ctypes.windll.kernel32.SetConsoleTitleW("Skydive-Qwen4 console")
@@ -51,9 +52,9 @@ def main():
     if a.bench:
         bench(agent, a.task)
         return
-    if not a.dry_run:
-        print("3 秒后开始操作桌面（把鼠标甩到屏幕左上角可随时中止）...")
-        time.sleep(3)
+    if not a.dry_run and a.delay > 0:
+        print(f"{a.delay:g} 秒后开始操作桌面（把鼠标甩到屏幕左上角可随时中止）...")
+        time.sleep(a.delay)
     t0 = time.perf_counter()
     rep = agent.run_task(a.task)
     print(f"\n总耗时 {time.perf_counter() - t0:.1f} s, {len(rep)} 轮")

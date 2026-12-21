@@ -32,12 +32,12 @@ Actions:
 {"type":"wait","ms":500}
 
 Rules:
-- Batch: put every action you can already do confidently into one reply. End the batch where the screen changes in a way you must look at (right after launch, after opening a menu or dialog); you see the new screen next turn.
+- Batch: put every action you can already do confidently into one reply. For deterministic keyboard-only flows after launching an app (e.g. launch calc -> type "47*16" -> press enter), you MAY batch them in one turn and set "done": true immediately. Only end the batch early with "done": false when you must visually read a result or click a new UI element on the next screen.
 - Do NOT waste a turn calling "focus" on a window that is ALREADY the Foreground window; when switching to another visible window (like Notepad), combine focus + editing actions in the same batch.
 - Use click_element whenever the target is in the element list; ids are valid only for this turn.
-- In a calculator, NEVER click digit buttons by x/y coordinates: focus the calculator, press ["esc"] to clear, use "type" with the expression (e.g. "268+157"), and press ["enter"].
+- In a calculator, NEVER click digit buttons by x/y coordinates: focus the calculator (or right after launch calc), press ["esc"] to clear if needed, use "type" with the expression (e.g. "268+157"), and press ["enter"].
 - In Notepad or plain text editors, NEVER guess pixel y-coordinates to click between tight text lines (it easily misses by one line). Instead, click inside the editor once (or focus it), press ["ctrl","home"] to go to line 1, then use ["down"] and ["end"] to move reliably to the end of any specific line before typing.
-- Read the actual result shown on the screen before reporting or copying it; do not set "done": true until you verify the final screenshot is completely correct.
+- When you do need to copy a result from one app to another, read the actual result shown on the screen before copying it.
 - If the task is impossible or unclear, set "done": true and say why."""
 
 
